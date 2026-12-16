@@ -1,5 +1,5 @@
 // Gridea Pro PWA Service Worker
-var VERSION = '3471910a5883e6b4';
+var VERSION = 'a927e7fac7d61fb8';
 var STATIC_CACHE = 'gridea-static-' + VERSION;
 var PAGE_CACHE = 'gridea-pages';
 var OFFLINE_URL = '/offline.html';
