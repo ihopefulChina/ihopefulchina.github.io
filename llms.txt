@@ -1,0 +1,49 @@
+# ihopeful Blog
+
+> 🧑‍💻切图仔
+
+## 其他文章
+
+- [Larto：从设备仿真到 MCP 的飞书 H5 调试工作台](https://ihopefulchina.github.io/post/feishu-devtools-h5-debugging/): 调试飞书 H5 应用时，页面能在浏览器里打开，往往只是第一步。布局取决于视口和安全区，JSSDK 会识别容器环境，登录涉及账号与租户，授权又依赖应用配置和平台响应。一个问题横跨这几层时，仅凭页面上的“调用失败”，很难判断应该从哪里查起。 我写了 Larto，希望把设备模拟、Chromium DevTools、飞书登录与 JSAPI 调用记录放进同一个桌面工作台，再通过 MCP 把这套调试环境开放给 AI 客户端。 这篇文章记录它的几个实现选择：设备参数何时生效、原生 DevTools 如何嵌入、哪些能力连接真实平台，以及界面操作变成工具调用后，需要补上什么完成语义。
+- [Tunnelful：把 Cloudflare Tunnel 的本地运维收进 macOS](https://ihopefulchina.github.io/post/tunnelful-macos-control-plane/): Cloudflare Tunnel 的命令行并不难。真正让日常使用变得零碎的，是命令之外的那些状态：cloudflared 装在哪里、当前使用哪份 YAML、Ingress 规则是否有效、哪个进程由谁启动、Edge 是否连通、源站是否还活着，以及一条 DNS 命令究竟会改动什么。 Tunnelful 是我为这类本地运维工作写的原生 macOS 应用。它不重新实现 Tunnel 协议，也不把 Cloudflare 控制台复制到桌面；它做的是更克制的一层——把分散在终端、配置文件和进程日志里的操作，收拢成一个能检查、能确认、能追溯的本地控制面。
+- [不只是防抖：复杂前端异步竞态的四层治理](https://ihopefulchina.github.io/post/async-race-governance/): 很多异步问题，最初都被描述成“用户点得太快”。于是我们加防抖、禁用按钮，或者在请求期间显示一个 loading。页面看起来安静了，问题却没有真正消失：先发出的请求仍可能后返回，用户也可能在等待期间切换了工作区；更麻烦的是，另一个客户端可能已经改过同一份数据。 这类问题的核心不是请求太多，而是异步任务完成时，它是否仍有资格修改当前状态。
+- [契约优先的前端开发：从 Java OpenAPI 到生成客户端](https://ihopefulchina.github.io/post/contract-first-openapi-client/): 前后端联调中，有一种返工特别隐蔽：接口已经能请求成功，页面也能显示，但双方理解的并不是同一份契约。后端把整数 ID 改成字符串，前端仍按 number 保存；字段从必填变成可空，页面却继续断言它一定存在；错误码已经细分，调用层仍把所有失败归为“网络异常”。 这些问题很少能靠再写一份接口文档解决。文档、代码和类型只要分别维护，漂移只是时间问题。
+- [Pro Components Vue2：为存量后台补齐现代工程能力](https://ihopefulchina.github.io/post/pro-components-vue2/): Pro Components Vue2 是一套面向 Vue 2.6 与 Element UI 存量管理后台的 TypeScript 业务组件库。它不试图重新发明基础 UI，而是把表单提交、查询分页、异步状态和复杂录入等高频工作整理成边界明确、可以测试的组件与 Hooks。
+- [在 Mac 上，像用访达一样用阿里云 OSS。](https://ihopefulchina.github.io/post/ossuno-macos-oss-client/): Ossuno 是一个原生的 macOS OSS 客户端。它不打算把控制台搬进桌面，只做日常最常用的事：查找、预览、整理、传输和恢复，都在一个安静、熟悉的 Mac 窗口里完成。
+- [uniapp-template：一个面向业务的 uni-app 工程模板](https://ihopefulchina.github.io/post/uniapp-business-template/): uniapp-template 是我从实际跨端项目中整理出的 uni-app Monorepo 模板。它的目标不是堆叠依赖，而是把页面、路由、接口生成、状态管理和多端构建这些高频基础工作组织清楚，让新项目从一套可检查的工程基线开始。
+- [把蓝湖原型目录导出为 CSV：一段用户脚本实践](https://ihopefulchina.github.io/post/export-lanhu-prototype-to-csv/): “爬蓝湖原型目录结构”是一段运行在蓝湖网页中的用户脚本。它读取当前原型的目录层级，为每个页面生成“接口开发、页面开发、接口联调”三类任务，并导出 CSV，方便导入飞书多维表格继续分工和跟踪。
+- [Vue 3 分页列表：用 usePullToRefresh 处理刷新与加载更多](https://ihopefulchina.github.io/post/vue-use-pull-to-refresh/): 下拉刷新和上拉加载看似只是两个事件，真正容易出错的是状态一致性：刷新与翻页同时发生怎么办、失败后页码是否回退、列表总数如何判断、旧请求晚回来能不能覆盖新数据。下面用 Vue 3 组合式函数把这些边界集中处理。
+- [Vue 3 useMutate：封装可控的命令式异步请求](https://ihopefulchina.github.io/post/vue-use-mutate/): useMutate 适合封装“由用户动作触发一次异步请求”的场景，例如提交表单、重新获取详情或执行预览。一个可靠的版本至少要回答四个问题：数据的空值是什么、错误如何交给界面、并发时谁可以更新状态、组件卸载后是否还写状态。
+- [ProTable 请求封装：明确协议适配与错误边界](https://ihopefulchina.github.io/post/protable-request-adapter/): Ant Design ProTable 的 request 约定很简单：接收分页、表单、排序和筛选参数，返回 data、success 与 total。真正值得封装的是项目后端协议的适配，而不是在 Hook 内再造一套缓存或吞掉所有错误。
+- [从 pages.json 生成 uni-app 类型化路由](https://ihopefulchina.github.io/post/uniapp-typed-routes/): 这篇文章讨论的不是 Vue Router，而是 uni-app 项目如何从 pages.json 生成可复用、可推导类型的路由常量。在 uni-app 中，pages.json 才是页面入口事实源；生成器的职责是减少业务代码里的路径字符串，而不是再维护一份独立路由表。
+- [AvatarCropper：Taro 头像裁剪组件的工程设计](https://ihopefulchina.github.io/post/taro-avatar-cropper/): 头像裁剪不是“给图片加一个圆形遮罩”这么简单。可用于生产的组件需要把手势坐标、原图像素、Canvas 导出、文件体积和多端差异放在同一个模型里。本文不再把早期的样式原型描述成完整组件，而是整理一套可实现、可测试的设计。
+- [React URL 查询参数：解析与路由订阅](https://ihopefulchina.github.io/post/react-url-query-params/): 在 React 应用中读取 URL 查询参数，难点不在字符串解析，而在“URL 变化后组件何时重新渲染”。正则表达式通常会漏掉重复参数、+、编码字符和空值；直接读取 window.location.search 又不会自动订阅前端路由变化。
+- [Vue 3 useLockFn：为异步操作增加互斥锁](https://ihopefulchina.github.io/post/vue-use-lock-fn/): useLockFn 用来保证同一个异步动作在完成前不会再次进入，适合保存、支付前确认、生成文件等操作。它解决的是“执行中互斥”，不是搜索输入防抖，也不是固定频率节流。
+- [ProTable 跨页选择：用 useRowSelection 保存稳定状态](https://ihopefulchina.github.io/post/protable-cross-page-selection/): ProTable 跨页选择需要同时保存两类状态：稳定的行主键，以及已经见过的行数据。只保存当前页的 selectedRows，翻页后会丢失详情；只保存主键，批量操作时又可能拿不到名称等展示字段。
+- [React useMutate：处理加载、错误与并发请求](https://ihopefulchina.github.io/post/react-use-mutate/): React 版 useMutate 适合封装由事件触发的异步操作。早期实现里最容易被忽略的问题是：普通局部变量不会触发渲染，失败时塞入 {} as T 会破坏类型，并发请求也可能让旧结果覆盖新结果。
+- [React 函数组件与类组件：渲染快照有何不同？](https://ihopefulchina.github.io/post/react-function-vs-class-rendering/): React 的函数组件与类组件都能描述界面，但它们最值得理解的差异不是语法，而是一次渲染看到的值如何被保存。函数组件中的事件处理器会捕获创建它的那次渲染快照；类组件的方法通常通过可变的 this 读取最新 props 和 state。
+- [获取当前分类下的所有子分类](https://ihopefulchina.github.io/post/wordpress-current-category-children/): 在分类法归档页获取“当前分类”，应使用 WordPress 已解析好的查询对象，而不是拆分 $_SERVER['REQUEST_URI']。URL 可能因固定链接、语言插件、子目录安装或重写规则变化，查询对象才是稳定的数据来源。
+- [如何让 WordPress 页面使用不同布局与模板？](https://ihopefulchina.github.io/post/wordpress-page-layout-templates/): 页面、文章或自定义文章详情需要不同布局时，先使用 WordPress 模板层级和页面模板；只有当编辑需要在后台选择有限的展示变体时，再加入 ACF 字段。不要把字段值直接拼进 include 路径。
+- [WordPress 留言表单与邮件转发：安全、送达和隐私](https://ihopefulchina.github.io/post/wordpress-comment-email-forwarding/): 我早期为企业站写过一个留言表单项目，支持后台查看和邮箱通知。原始仓库现在是非公开的历史项目，不能把当年的实现当成可安装、可维护的公开插件。下面重新整理一个生产表单真正需要考虑的边界。
+- [按分类输出文章，并可靠高亮当前分类与文章](https://ihopefulchina.github.io/post/wordpress-category-post-navigation/): 侧边栏按分类展示视频或文章，并高亮当前分类、当前详情时，应比较 term ID 和 post ID。解析 URL 文本既无法处理别名变化，也会在多语言、分页和子目录站点中失效。
+- [用标签关联不同文章类型，并支持 ACF 人工覆盖](https://ihopefulchina.github.io/post/wordpress-related-posts-by-tag-and-acf/): 产品、案例、新闻和应用可以通过共享标签建立自动关联；对少数特殊内容，再用 ACF Relationship 字段人工指定。这里的关键是先定义优先级，而不是把两个条件混在一个难以理解的查询里。
+- [用 ACF 与 Swiper 实现商品主图和缩略图画廊](https://ihopefulchina.github.io/post/wordpress-acf-swiper-product-gallery/): 商品详情常见的“主图 + 缩略图”可以用 ACF Gallery 管理图片，用 Swiper 同步两个轮播。旧版 Swiper 3 的初始化方式和资源路径已经过时；下面采用当前模块化 API 的思路，并把无障碍和图片性能一起考虑。
+- [在任意页面查询满足 ACF 条件的自定义文章](https://ihopefulchina.github.io/post/wordpress-query-custom-posts-by-acf/): 在首页、落地页或其他非归档模板中查询自定义文章，应创建独立的 WP_Query。不要使用 query_posts() 覆盖主查询，也不要把 ACF 字段名和值直接拼接成 SQL。
+- [获取指定分类的所有子分类链接、Description、Slug、自定义字段](https://ihopefulchina.github.io/post/wordpress-category-children-fields/): 已知父分类的 slug 或 ID 时，可以用 get_term_by() 定位父项，再用 get_terms() 查询子项。链接必须由 get_term_link() 生成，不要拼接 /products/{slug}/ 之类的路径。
+- [解决 WordPress 分层分类在不同层级使用不同样式](https://ihopefulchina.github.io/post/wordpress-hierarchical-category-styles/): 分层分类法的二级、三级页面需要不同样式时，不要按 URL 的第几个片段判断。WordPress 已把当前 term 和祖先关系解析完成，可以用模板层级、get_ancestors() 或 body_class 明确表达。
+- [WordPress 后台菜单：添加、移除与权限边界](https://ihopefulchina.github.io/post/wordpress-admin-menu-permissions/): WordPress 后台菜单可以按角色工作流精简，但“看不见菜单”不等于“没有权限”。正确顺序是先定义 capability 和服务端授权，再按同一 capability 调整菜单展示。
+- [精简 WordPress 后台工具栏、帮助与显示选项](https://ihopefulchina.github.io/post/wordpress-admin-ui-cleanup/): 定制站可以为编辑精简后台界面，但应按 capability 和具体页面处理。全站隐藏“帮助”“显示选项”会让管理员和支持人员也失去诊断入口，并不能阻止用户直接调用功能。
+- [精简 WordPress 仪表盘，但不要关闭安全更新](https://ihopefulchina.github.io/post/wordpress-dashboard-cleanup/): 早期版本建议通过过滤 transient、移除检查 action 和关闭自动更新来“保持稳定”，这会让站点错过安全修复，也让管理员看不到真实风险。现代做法是精简无关仪表盘组件，同时建立可回滚的更新流程，而不是让更新系统失明。
+- [保护 WordPress 关键页面，避免被移入回收站或永久删除](https://ihopefulchina.github.io/post/wordpress-protect-critical-pages/): 隐私政策、结算页、会员中心等关键页面可能被主题、插件或业务配置引用。保护它们不能靠在删除按钮点击后 exit：那会留下不完整响应，也无法覆盖批量操作、REST、WP-CLI 或其他代码路径。
+- [如何在 WordPress 导航菜单中添加图片？](https://ihopefulchina.github.io/post/wordpress-navigation-menu-images/): 导航菜单需要图标或缩略图时，可以给菜单项增加一个图片字段，再通过 WordPress 菜单过滤器输出。图片应保存为媒体附件 ID，由 wp_get_attachment_image() 生成尺寸、宽高和响应式属性。
+- [WordPress 注册自定义文章类型与分类法](https://ihopefulchina.github.io/post/wordpress-custom-post-types-and-taxonomies/): WordPress 中常说的“自定义分类”实际包含两个概念：自定义文章类型（Custom Post Type）和自定义分类法（Custom Taxonomy）。文章类型定义内容实体，分类法定义内容如何分组，两者应分别注册。
+- [WordPress URL 末尾斜杠：统一固定链接与重定向](https://ihopefulchina.github.io/post/wordpress-trailing-slash-canonicalization/): URL 末尾是否使用斜杠没有通用的“更好”答案，重要的是同一资源只保留一个 canonical 形式，并让站内链接、重定向、站点地图、缓存和搜索引擎信号保持一致。
+- [WordPress 登录后按请求与权限安全跳转](https://ihopefulchina.github.io/post/wordpress-login-redirects/): WordPress 的 login_redirect 过滤器会提供最终跳转地址、用户原始请求地址和登录结果。实现时要处理 WP_Error、避免开放重定向，并尽量保留用户登录前真正想访问的页面。
+- [PHP 动态邮箱内容如何安全拆分并添加样式？](https://ihopefulchina.github.io/post/php-email-content-styling/): 后台填写一个邮箱地址，前台需要单独给 @ 设置样式时，可以拆分本地部分和域名再输出。重点不是 explode() 本身，而是先验证数据、限制拆分次数，并对 HTML 属性与文本分别转义。
+- [WordPress 面包屑导航：层级、语义与结构化数据](https://ihopefulchina.github.io/post/wordpress-breadcrumbs-structured-data/): 面包屑需要同时解决三件事：帮助用户理解当前位置、提供可点击的上级路径、让结构化数据与页面实际导航一致。旧的 data-vocabulary.org 标记已经不应继续使用，结构化数据应采用 Schema.org BreadcrumbList。
+- [在自定义文章类型归档页按分类法分组输出内容](https://ihopefulchina.github.io/post/wordpress-custom-post-archive-taxonomy-groups/): 产品总页需要按分类展示产品时，可以先查询分类，再为每个分类建立独立的 WP_Query。旧代码使用 query_posts() 覆盖主查询，会破坏分页和全局状态，WordPress 官方也明确不建议这样做。
+- [Nginx PageSpeed 已归档：现代 LNMP 性能优化路线](https://ihopefulchina.github.io/post/nginx-pagespeed-modern-optimization/): 这篇文章最初记录了给 LNMP 编译 ngx_pagespeed 的过程。该项目现在已经归档，旧版下载地址、PSOL 二进制和重新编译 Nginx 的步骤不再适合作为安装指南。保留过时代码会给读者带来供应链和运维风险，因此本文改为现代性能优化路线。
+- [WordPress 不同图片尺寸使用不同水印：现状与可靠方案](https://ihopefulchina.github.io/post/wordpress-image-size-watermarks/): 同一张原图在缩略图、中图和大图中使用不同水印，核心不是“装两个水印插件”，而是为每个派生尺寸定义可重复的图片处理策略。原文推荐的 Awesome Watermark 已多年没有维护，不适合继续作为生产方案。
+- [关于 WordPress 企业网站建设的一些复盘](https://ihopefulchina.github.io/post/wordpress-enterprise-site-retrospective/): WordPress 既不是“只能做博客的小程序”，也不是任何企业网站的万能答案。它是一套成熟的内容管理平台，是否合适取决于内容模型、编辑流程、集成复杂度、安全责任和团队维护能力。
+- [WordPress 主题结构：经典主题与区块主题](https://ihopefulchina.github.io/post/wordpress-theme-structure/): WordPress 主题负责站点的展示层。现在需要先区分经典主题与区块主题：两者都使用模板层级，但文件类型、编辑方式和最小结构不同。把所有 PHP 功能都堆进 functions.php 的做法也需要重新审视。
+- [WordPress 站点功能模块化：从 functions.php 到专用插件](https://ihopefulchina.github.io/post/wordpress-functions-modularization/): 我早期做过一个 WordPress-function-modular 项目，用来把常用函数按模块开关。它记录了当时解决 functions.php 膨胀问题的思路，但仓库多年未维护，不应直接当作现代生产插件安装。
